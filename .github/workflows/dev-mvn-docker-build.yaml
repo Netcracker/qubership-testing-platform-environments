@@ -120,7 +120,9 @@ jobs:
       - name: Replace slash in service branch
         id: replace_slash
         run: |
-          service_branch="$GITHUB_REF_NAME"
+          # On pull_request, GITHUB_REF_NAME is "<number>/merge", but run-tests pulls the image
+          # tagged after the head branch.
+          service_branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
 
           if [[ "$service_branch" == *"/"* ]]; then
             service_branch="${service_branch//\//_}"
